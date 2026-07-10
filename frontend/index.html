@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FootyAgent</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">AI Match Organiser</p>
+          <h1>FootyAgent</h1>
+          <p class="lede">Describe the match you want. FootyAgent invites the players, finds a venue, and balances the teams — all from a single message.</p>
+        </div>
+      </section>
+
+      <section class="match-state-bar" aria-label="Game status">
+        <div class="match-state-title">
+          <span class="status-icon" aria-hidden="true"></span>
+          <div>
+            <span>Game Status</span>
+            <strong>Live match planning overview</strong>
+          </div>
+        </div>
+        <dl id="matchState" class="state-grid">
+          <div class="state-metric state-status"><dt>Status</dt><dd><span class="status-value status-idle">Idle</span></dd></div>
+          <div><dt>Format</dt><dd>-</dd></div>
+          <div><dt>Confirmed</dt><dd>-</dd></div>
+          <div><dt>Venue</dt><dd>-</dd></div>
+          <div><dt>Price</dt><dd>-</dd></div>
+          <div><dt>Poll</dt><dd>-</dd></div>
+        </dl>
+      </section>
+
+      <div class="split-layout">
+      <section id="chatView" class="split-pane">
+        <div class="pane-label">Chat</div>
+        <div class="chat-layout">
+          <aside class="panel thread-list-panel">
+            <h2>Threads</h2>
+            <div id="threadList" class="thread-list"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="monitoringView" class="split-pane">
+        <div class="pane-label">Monitoring</div>
+        <article class="panel monitoring-workspace">
+          <div class="panel-heading">
+            <h2>Monitoring Windows</h2>
+            <span id="monitoringStatus" class="run-status">Idle</span>
+          </div>
+          <nav class="monitor-tabs" aria-label="Monitoring windows">
+            <button class="monitor-tab active" data-monitor-tab="timeline" type="button">Timeline</button>
+            <button class="monitor-tab" data-monitor-tab="logs" type="button">Logs</button>
+            <button class="monitor-tab" data-monitor-tab="bedrock" type="button">Bedrock</button>
+            <button class="monitor-tab" data-monitor-tab="result" type="button">Result</button>
+          </nav>
+
+          <section id="timelineMonitor" class="monitor-window active">
+            <h3>Agent Activity Timeline</h3>
+            <ol id="activityTimeline" class="timeline empty-state">
+              <li>Waiting for a goal...</li>
+            </ol>
+          </section>
+
+          <section id="logsMonitor" class="monitor-window">
+            <h3>Live Logs</h3>
+            <div id="liveLogs" class="live-logs">No agent logs yet.</div>
+          </section>
+
+          <section id="bedrockMonitor" class="monitor-window">
+            <div class="monitor-window-heading">
+              <h3>Bedrock Requests / Responses</h3>
+              <span class="run-status">Amazon Bedrock</span>
+            </div>
+            <div id="bedrockLog" class="bedrock-log">No Bedrock calls yet.</div>
+          </section>
+
+          <section id="resultMonitor" class="monitor-window">
+            <h3>Final Result</h3>
+            <div id="finalResult" class="empty-result">Run the demo to generate a confirmed match.</div>
+          </section>
+        </article>
+      </section>
+      </div>
+
+      <div id="threadDialog" class="thread-dialog" hidden>
+        <div class="thread-dialog-backdrop" data-close-thread></div>
+        <article class="panel chat-workspace thread-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="threadTitle">
+          <div class="panel-heading">
+            <div>
+              <h2 id="threadTitle">FootyAgent</h2>
+              <p id="threadSubtitle" class="thread-subtitle">Main organizer thread</p>
+            </div>
+            <div class="dialog-heading-actions">
+              <span id="runStatus" class="run-status">Idle</span>
+              <button class="dialog-close" type="button" data-close-thread aria-label="Close thread">Close</button>
+            </div>
+          </div>
+
+          <div id="chatThread" class="chat-thread"></div>
+          <div id="chatActions" class="chat-actions"></div>
+
+          <form id="goalComposer" class="main-composer">
+            <textarea id="goalInput" rows="2" placeholder="Message FootyAgent to organise a match...">Organize a football match next Friday after 21.
+Flexible format: 5v5, 6v6, or 7v7.
+Invite players from the Thursday Regulars group.
+Prefer indoor if weather is bad, otherwise outdoor is fine.
+Keep teams balanced.
+Budget is around €8 per player.</textarea>
+            <button id="startButton" class="secondary-button" type="submit">Send</button>
+          </form>
+        </article>
+      </div>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

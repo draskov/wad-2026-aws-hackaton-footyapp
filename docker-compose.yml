@@ -1,0 +1,34 @@
+services:
+  footyagent:
+    build: .
+    container_name: footyagent
+    ports:
+      - "8000:8000"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8000
+      FOOTY_AGENT_GOAL_EXTRACTOR: ${FOOTY_AGENT_GOAL_EXTRACTOR:-auto}
+      FOOTY_AGENT_MODEL_ID: ${FOOTY_AGENT_MODEL_ID:-eu.amazon.nova-lite-v1:0}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      AWS_SESSION_TOKEN: ${AWS_SESSION_TOKEN:-}
+      AWS_REGION: ${AWS_REGION:-eu-central-1}
+  footyagent-agentcore:
+    build:
+      context: .
+      dockerfile: Dockerfile.agentcore
+    profiles:
+      - agentcore
+    container_name: footyagent-agentcore
+    ports:
+      - "8080:8080"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8080
+      FOOTY_AGENT_RUNTIME: ${FOOTY_AGENT_RUNTIME:-deterministic}
+      FOOTY_AGENT_GOAL_EXTRACTOR: ${FOOTY_AGENT_GOAL_EXTRACTOR:-auto}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      AWS_SESSION_TOKEN: ${AWS_SESSION_TOKEN:-}
+      AWS_REGION: ${AWS_REGION:-eu-central-1}
+      FOOTY_AGENT_MODEL_ID: ${FOOTY_AGENT_MODEL_ID:-amazon.nova-lite-v1:0}
